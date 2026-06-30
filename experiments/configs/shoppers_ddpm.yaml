@@ -1,0 +1,36 @@
+# DDPM baseline — Online Shoppers dataset
+# 50 reps, 80/20 train/test split, seeds 42..91
+
+dataset:
+  path: data/real/shoppers.npz
+  d_cont: 10
+  d_cat: 8
+  K_list: [10, 8, 13, 9, 20, 3, 2, 2]
+
+n_reps: 50
+start_seed: 42
+train_frac: 0.8
+
+results_dir: results/shoppers_ddpm
+
+diffusion:
+  T: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  hidden_dims: [512, 512, 512, 512]
+  t_embed_dim: 128
+  n_epochs: 200
+  batch_size: 256
+  learning_rate: 0.001
+  grad_clip: 5.0
+  patience: 30
+  min_delta: 0.0001
+  report_interval: 20
+
+evaluation:
+  n_permutations: 0
+
+device: 'auto'
+skip_tsne: true
+save_synthetic_data: true
+save_model: false

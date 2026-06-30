@@ -1,0 +1,35 @@
+# Quick local test — Adult dataset, 1 rep, tiny model, T=10, 3 epochs
+
+dataset:
+  path: data/real/adult.npz
+  d_cont: 6
+  d_cat: 9
+  K_list: [8, 16, 7, 14, 6, 5, 2, 41, 2]
+
+n_reps: 1
+start_seed: 42
+train_frac: 0.8
+
+results_dir: results/adult_ddpm_test
+
+diffusion:
+  T: 10
+  beta_start: 0.0001
+  beta_end: 0.02
+  hidden_dims: [16, 16]
+  t_embed_dim: 16
+  n_epochs: 3
+  batch_size: 256
+  learning_rate: 0.001
+  grad_clip: 5.0
+  patience: 5
+  min_delta: 0.0001
+  report_interval: 1
+
+evaluation:
+  n_permutations: 0
+
+device: 'auto'
+skip_tsne: true
+save_synthetic_data: false
+save_model: false

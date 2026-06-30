@@ -1,0 +1,89 @@
+# Scenario Grid Configuration for DPA Experiments
+#
+# This file defines the grid of scenarios to test:
+# - K: Number of categories per categorical variable (all 5 variables have same K)
+# - d_z: True latent dimension in the data generation process
+#
+# Total scenarios: 4 K values × 3 d_z values = 12 scenarios
+
+# Scenario grid parameters
+scenarios:
+  K_values: [2, 3, 5, 8]           # Categories per categorical variable
+  d_z_values: [3, 5, 10]           # True latent dimensions
+
+# Methods to compare in each scenario
+methods: ['ae', 'vae', 'ci_regularized', 'ci_regularized_oracle', 'split_no_ci', 'shen_single']
+
+# Number of repetitions per scenario-method combination
+n_reps: 30
+
+# Starting seed (will use seed, seed+1, ..., seed+n_reps-1)
+start_seed: 42
+
+# Base configuration (same across all scenarios)
+base_config:
+  # Data generation (these get overridden by scenario parameters)
+  data:
+    n_samples: 2000
+    d_cont: 15
+    d_cat: 5                       # Always 5 categorical variables
+    # K_list: set by scenario      # Will be [K] * d_cat based on scenario
+    # d_z: set by scenario          # Will be overridden by scenario
+    sigma_noise: 1.0
+    
+    # GMM parameters
+    K_z: 3
+    cluster_separation: 5.0
+    cluster_variance: 1.0
+    mixing_proportions: [0.1, 0.2, 0.7]
+    dgp_type: 'nonlinear'
+    
+  # Model architecture (fixed across scenarios)
+  model:
+    d_latent: 8                   # Encoder output dimension (fixed)
+    d_epsilon: 64
+    encoder_hidden: [64, 64, 64]
+    
+    # For split decoder
+    embed_dim: 2
+    decoder_cont_hidden: [64, 64, 64, 64]
+    decoder_cat_hidden: [64, 64]
+    
+    # For single decoder
+    decoder_hidden: [64, 64, 64, 64]
+    
+    # Auditor networks
+    q_theta_hidden: [64, 64]
+    q_psi_hidden: [64, 64, 64, 64]
+  
+  # Training parameters (fixed across scenarios)
+  training:
+    beta: 1.0
+    lambda_cont: 0.06
+    lambda_cat: 0.04
+    lambda_cind: 0.9
+    m_diversity: 100
+    batch_size: 128
+    learning_rate: 0.001
+    auditor_lr: 0.001
+    n_epochs: 200
+    n_auditor_steps: 100
+    grad_clip: 5.0
+    patience: 20
+    min_delta: 0.0001
+    report_interval: 20
+    n_samples_for_generation: 2000
+    n_generate_per_sample: 1
+
+  evaluation:
+    n_permutations: 0  # Number of permutations for hypothesis testing
+    
+  # General settings
+  device: 'auto'
+  save_models: true
+  save_synthetic_data: true
+  save_training_data: true
+  save_test_data: true
+
+# Output settings
+results_dir: 'results/scenarios'

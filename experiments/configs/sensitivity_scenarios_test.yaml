@@ -1,0 +1,62 @@
+# Test config for sensitivity scenarios — quick local run
+# Only K=2, dz=3, 2 reps, 2 epochs, small model
+
+scenarios:
+  K_values: [2]
+  d_z_values: [3]
+
+lambda_cind_grid: [0, 0.01, 0.1]
+
+n_reps: 2
+start_seed: 42
+
+results_dir: results/sensitivity_scenarios_test
+
+base_config:
+  data:
+    n_samples: 200
+    d_cont: 15
+    d_cat: 5
+    sigma_noise: 1.0
+    K_z: 3
+    cluster_separation: 5.0
+    cluster_variance: 1.0
+    mixing_proportions: [0.1, 0.2, 0.7]
+    dgp_type: nonlinear
+
+  model:
+    d_latent: 8
+    d_epsilon: 16
+    embed_dim: 2
+    encoder_hidden: [16, 16]
+    decoder_cont_hidden: [16, 16]
+    decoder_cat_hidden: [16, 16]
+    q_theta_hidden: [16, 16]
+    q_psi_hidden: [16, 16]
+
+  training:
+    lambda_cont: 0.06
+    lambda_cat: 0.04
+    beta: 1.0
+    m_diversity: 2
+    batch_size: 64
+    learning_rate: 0.001
+    auditor_lr: 0.001
+    n_epochs: 2
+    n_auditor_steps: 2
+    grad_clip: 5.0
+    separate_grad_clip: false
+    patience: 5
+    min_delta: 0.0001
+    report_interval: 1
+    n_samples_for_generation: 200
+
+  evaluation:
+    n_permutations: 0
+
+  # General settings
+  device: 'auto'
+  save_models: false
+  save_synthetic_data: false
+  save_training_data: false
+  save_test_data: false

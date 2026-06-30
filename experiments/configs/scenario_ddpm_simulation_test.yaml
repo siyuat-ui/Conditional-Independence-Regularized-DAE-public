@@ -1,0 +1,45 @@
+# Quick local test — 1 scenario (K=2, dz=3), 2 reps, tiny model, T=10, 3 epochs
+
+scenarios:
+  K_values: [2]
+  d_z_values: [3]
+
+n_reps: 2
+start_seed: 42
+
+results_dir: 'results/scenarios_ddpm_test'
+
+base_config:
+  data:
+    n_samples: 200
+    d_cont: 15
+    d_cat: 5
+    sigma_noise: 1.0
+    K_z: 3
+    cluster_separation: 5.0
+    cluster_variance: 1.0
+    mixing_proportions: [0.1, 0.2, 0.7]
+    dgp_type: 'nonlinear'
+
+  diffusion:
+    T: 10
+    beta_start: 0.0001
+    beta_end: 0.02
+    hidden_dims: [16, 16]
+    t_embed_dim: 16
+    n_epochs: 3
+    batch_size: 64
+    learning_rate: 0.001
+    grad_clip: 5.0
+    patience: 5
+    min_delta: 0.0001
+    report_interval: 1
+
+  evaluation:
+    n_permutations: 0
+
+  device: 'auto'
+  save_synthetic_data: false
+  save_training_data: false
+  save_test_data: false
+  save_model: false

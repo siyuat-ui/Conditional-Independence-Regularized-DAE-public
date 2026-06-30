@@ -1,0 +1,47 @@
+# DDPM baseline — original simulation scenario grid
+# 12 scenarios (K in {2,3,5,8} x d_z in {3,5,10}), 30 reps each
+# DGP identical to scenario_grid.yaml
+
+scenarios:
+  K_values: [2, 3, 5, 8]
+  d_z_values: [3, 5, 10]
+
+n_reps: 30
+start_seed: 42
+
+results_dir: 'results/scenarios_ddpm'
+
+base_config:
+  data:
+    n_samples: 2000
+    d_cont: 15
+    d_cat: 5
+    sigma_noise: 1.0
+    K_z: 3
+    cluster_separation: 5.0
+    cluster_variance: 1.0
+    mixing_proportions: [0.1, 0.2, 0.7]
+    dgp_type: 'nonlinear'
+
+  diffusion:
+    T: 1000
+    beta_start: 0.0001
+    beta_end: 0.02
+    hidden_dims: [512, 512, 512, 512]
+    t_embed_dim: 128
+    n_epochs: 200
+    batch_size: 128
+    learning_rate: 0.001
+    grad_clip: 5.0
+    patience: 20
+    min_delta: 0.0001
+    report_interval: 20
+
+  evaluation:
+    n_permutations: 0
+
+  device: 'auto'
+  save_synthetic_data: true
+  save_training_data: true
+  save_test_data: true
+  save_model: false

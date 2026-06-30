@@ -1,0 +1,3 @@
+[submodule "tabsyn"]
+	path = tabsyn
+	url = https://github.com/amazon-science/tabsyn.git

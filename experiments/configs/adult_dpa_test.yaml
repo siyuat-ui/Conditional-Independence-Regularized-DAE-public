@@ -1,0 +1,48 @@
+# Quick local test config — 1 rep, tiny n_epochs
+# TabSyn and GOGGLE will fail gracefully (no CUDA/venv_tabsyn needed)
+
+dataset:
+  path: data/real/adult.npz
+  d_cont: 6
+  d_cat: 9
+  K_list: [8, 16, 7, 14, 6, 5, 2, 41, 2]
+
+n_reps: 1
+start_seed: 42
+train_frac: 0.8
+val_frac: 0.2
+
+results_dir: results/adult_comparison_test
+
+lambda_cont_raw: 0.06
+lambda_cat_raw:  0.04
+lambda_cind_grid: [0, 0.001]   # only 2 values for speed
+
+skip_tsne: true
+
+model:
+  d_latent: 8
+  d_epsilon: 32
+  embed_dim: 4
+  encoder_hidden:      [64]
+  decoder_cont_hidden: [64]
+  decoder_cat_hidden:  [64]
+  q_theta_hidden:      [64]
+  q_psi_hidden:        [64]
+  decoder_hidden:      [64]
+
+training:
+  n_epochs: 1
+  batch_size: 32
+  learning_rate: 0.001
+  auditor_lr: 0.001
+  beta: 1.0
+  n_auditor_steps: 1
+  grad_clip: 5.0
+  separate_grad_clip: false
+  patience: 5
+  m_samples: 2
+
+tabsyn:
+  python: venv_tabsyn/bin/python
+  repo_dir: tabsyn

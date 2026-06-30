@@ -1,0 +1,43 @@
+# Quick local test — 2 reps, tiny model, T=10, 3 epochs
+
+n_reps: 2
+start_seed: 42
+
+results_dir: 'results/scenarios_structured_diffusion_test'
+
+data:
+  n_samples: 200
+  d_z: 15
+  d_cont: 20
+  d_cat: 10
+  K_list: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  sigma_noise: 1.0
+  K_z: 3
+  cluster_separation: 5.0
+  cluster_variance: 1.0
+  mixing_proportions: [0.1, 0.2, 0.7]
+  n_num_only: 5
+  n_cat_only: 5
+  n_both: 5
+
+diffusion:
+  T: 10
+  beta_start: 0.0001
+  beta_end: 0.02
+  hidden_dims: [16, 16]
+  t_embed_dim: 16          # sinusoidal time embedding dimension (must be even)
+  n_epochs: 3
+  batch_size: 64
+  learning_rate: 0.001
+  grad_clip: 1.0
+  patience: 5
+  min_delta: 0.0001
+  report_interval: 1
+
+evaluation:
+  n_permutations: 0
+
+device: 'auto'
+save_synthetic_data: false
+save_training_data: false
+save_test_data: false

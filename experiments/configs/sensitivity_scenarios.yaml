@@ -1,0 +1,62 @@
+# Sensitivity analysis config: vary lambda_cind across simulation scenarios
+# DGP identical to existing scenario grid config
+
+scenarios:
+  K_values: [2, 3, 5, 8]
+  d_z_values: [3, 5, 10]
+
+lambda_cind_grid: [0, 0.01, 0.03, 0.1, 0.3, 0.9]
+
+n_reps: 10
+start_seed: 42
+
+results_dir: results/sensitivity_scenarios
+
+base_config:
+  data:
+    n_samples: 2000
+    d_cont: 15
+    d_cat: 5
+    sigma_noise: 1.0
+    K_z: 3
+    cluster_separation: 5.0
+    cluster_variance: 1.0
+    mixing_proportions: [0.1, 0.2, 0.7]
+    dgp_type: nonlinear
+
+  model:
+    d_latent: 8
+    d_epsilon: 64
+    embed_dim: 2
+    encoder_hidden: [64, 64, 64]
+    decoder_cont_hidden: [64, 64, 64, 64]
+    decoder_cat_hidden: [64, 64]
+    q_theta_hidden: [64, 64]
+    q_psi_hidden: [64, 64, 64, 64]
+
+  training:
+    lambda_cont: 0.06
+    lambda_cat: 0.04
+    beta: 1.0
+    m_diversity: 100
+    batch_size: 128
+    learning_rate: 0.001
+    auditor_lr: 0.001
+    n_epochs: 200
+    n_auditor_steps: 100
+    grad_clip: 5.0
+    separate_grad_clip: false
+    patience: 20
+    min_delta: 0.0001
+    report_interval: 20
+    n_samples_for_generation: 2000
+
+  evaluation:
+    n_permutations: 0
+
+  # General settings
+  device: 'auto'
+  save_models: true
+  save_synthetic_data: true
+  save_training_data: true
+  save_test_data: true

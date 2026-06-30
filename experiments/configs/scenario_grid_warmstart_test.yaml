@@ -1,0 +1,63 @@
+# Quick local test — 1 scenario (K=2, dz=3), 2 reps, tiny model, 3 epochs
+
+scenarios:
+  K_values: [2]
+  d_z_values: [3]
+
+methods: ['ae', 'vae', 'ci_regularized', 'split_no_ci', 'shen_single']
+
+n_reps: 2
+start_seed: 42
+
+base_config:
+  data:
+    n_samples: 100
+    d_cont: 15
+    d_cat: 5
+    sigma_noise: 1.0
+    K_z: 3
+    cluster_separation: 5.0
+    cluster_variance: 1.0
+    mixing_proportions: [0.1, 0.2, 0.7]
+    dgp_type: 'nonlinear'
+
+  model:
+    d_latent: 8
+    d_epsilon: 16
+    encoder_hidden: [16, 16]
+    embed_dim: 2
+    decoder_cont_hidden: [16, 16]
+    decoder_cat_hidden: [16, 16]
+    decoder_hidden: [16, 16]
+    q_theta_hidden: [16, 16]
+    q_psi_hidden: [16, 16]
+
+  training:
+    beta: 1.0
+    lambda_cont: 0.06
+    lambda_cat: 0.04
+    lambda_cind: 0.9
+    m_diversity: 2
+    batch_size: 32
+    learning_rate: 0.001
+    auditor_lr: 0.001
+    n_epochs: 3
+    n_auditor_steps: 2
+    grad_clip: 5.0
+    separate_grad_clip: false
+    patience: 5
+    min_delta: 0.0001
+    report_interval: 1
+    n_samples_for_generation: 100
+    n_generate_per_sample: 1
+
+  evaluation:
+    n_permutations: 0
+
+  device: 'auto'
+  save_models: true
+  save_synthetic_data: false
+  save_training_data: false
+  save_test_data: false
+
+results_dir: 'results/scenarios_warmstart_test'

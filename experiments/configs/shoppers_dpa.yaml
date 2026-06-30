@@ -1,0 +1,59 @@
+# Configuration for Online Shoppers Intention dataset comparison
+# Methods: dpa_ci, dpa_no_ci, ae, vae, shen_single
+
+dataset:
+  path: data/real/shoppers.npz
+  d_cont: 10
+  d_cat: 8
+  K_list: [10, 8, 13, 9, 20, 3, 2, 2]
+
+n_reps: 50
+start_seed: 42
+train_frac: 0.8
+val_frac: 0.2
+
+results_dir: results/shoppers_comparison
+
+# Raw lambdas (before renormalization)
+lambda_cont_raw: 0.06
+lambda_cat_raw:  0.04
+lambda_cind_grid: [0, 0.005, 0.01, 0.03, 0.05]
+
+skip_tsne: true
+
+# Index of target categorical column for embedding t-SNE colouring
+# -1 = last categorical column (Revenue)
+target_cat_col_idx: -1
+
+model:
+  d_latent: 8
+  d_epsilon: 512
+  embed_dim: 8
+
+  # Encoder (shared across all DPA variants)
+  encoder_hidden: [512, 512, 512, 512]
+
+  # SplitDecoder (dpa_ci, dpa_no_ci)
+  decoder_cont_hidden: [512, 512, 512, 512, 512]
+  decoder_cat_hidden:  [512, 512, 512]
+  q_theta_hidden:      [512, 512, 512]
+  q_psi_hidden:        [512, 512, 512, 512, 512]
+
+  # SingleDecoder (shen_single) and AE/VAE
+  decoder_hidden: [512, 512, 512, 512, 512]
+
+training:
+  n_epochs: 200
+  batch_size: 256
+  learning_rate: 0.001
+  auditor_lr: 0.0001
+  beta: 1.0
+  n_auditor_steps: 20
+  grad_clip: 0.5
+  separate_grad_clip: false
+  patience: 30
+  m_samples: 100
+
+tabsyn:
+  python: /home/siyuat/dpa_experiments/venv_tabsyn/bin/python
+  repo_dir: tabsyn

@@ -1,0 +1,77 @@
+# Structured Latent Simulation Study
+#
+# DGP: true latent d_z=15 from 3-component GMM
+#   Z_num  (indices 0-4)  : affect only X_cont
+#   Z_cat  (indices 5-9)  : affect only X_cat
+#   Z_both (indices 10-14): affect both X_cont and X_cat
+#
+# Methods: ci_reg_0.00, ci_reg_0.01, ci_reg_0.03, ci_reg_0.10,
+#          ci_reg_0.30, ci_reg_0.90, ae, vae, shen_single
+# Encoder latent dims: [10, 15, 20]
+# 10 reps, fixed DGP parameters (seed=0)
+
+d_latent_values: [10, 15, 20]
+
+lambda_cind_grid: [0.0, 0.01, 0.03, 0.1, 0.3, 0.9]
+
+n_reps: 10
+start_seed: 42
+
+results_dir: 'results/scenarios_structured_cluster_separation_3.0'
+
+base_config:
+  data:
+    n_samples: 2000
+    d_z: 15
+    d_cont: 20
+    d_cat: 10
+    K_list: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+    sigma_noise: 1.0
+    K_z: 3
+    cluster_separation: 3.0
+    cluster_variance: 1.0
+    mixing_proportions: [0.1, 0.2, 0.7]
+    # Structured factor partition:
+    #   n_num_only  = 5  (Z indices 0-4   -> X_cont only)
+    #   n_cat_only  = 5  (Z indices 5-9   -> X_cat only)
+    #   n_both      = 5  (Z indices 10-14 -> both)
+    n_num_only: 5
+    n_cat_only: 5
+    n_both: 5
+
+  model:
+    d_epsilon: 64
+    encoder_hidden: [64, 64, 64]
+    embed_dim: 2
+    decoder_cont_hidden: [64, 64, 64, 64]
+    decoder_cat_hidden: [64, 64]
+    decoder_hidden: [64, 64, 64, 64]
+    q_theta_hidden: [64, 64]
+    q_psi_hidden: [64, 64, 64, 64]
+
+  training:
+    beta: 1.0
+    lambda_cont: 0.06
+    lambda_cat: 0.04
+    m_diversity: 100
+    batch_size: 128
+    learning_rate: 0.001
+    auditor_lr: 0.001
+    n_epochs: 200
+    n_auditor_steps: 50
+    grad_clip: 5.0
+    separate_grad_clip: false
+    patience: 20
+    min_delta: 0.0001
+    report_interval: 20
+    n_samples_for_generation: 2000
+    n_generate_per_sample: 1
+
+  evaluation:
+    n_permutations: 0
+
+  device: 'auto'
+  save_models: true
+  save_synthetic_data: true
+  save_training_data: true
+  save_test_data: true

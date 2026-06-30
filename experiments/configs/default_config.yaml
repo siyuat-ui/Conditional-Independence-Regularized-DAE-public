@@ -1,0 +1,84 @@
+# Default configuration for DPA experiments
+
+# Method selection: 'ci_regularized', 'split_no_ci', or 'shen_single'
+method: 'ci_regularized'
+
+# Random seed
+seed: 42
+
+# Device: 'auto', 'cuda', 'mps', or 'cpu'
+device: 'auto'
+
+# Results directory
+results_dir: 'results'
+
+# Whether to save models and synthetic data
+save_models: false
+save_synthetic_data: false
+
+# Data generation parameters
+data:
+  n_samples: 1000
+  d_z: 8
+  d_cont: 15
+  d_cat: 5
+  K_list: [4, 4, 4, 4, 4]  # List of categories per categorical variable
+  sigma_noise: 1.0
+  
+  # GMM parameters
+  K_z: 3
+  cluster_separation: 5.0
+  cluster_variance: 1.0
+  mixing_proportions: [0.1, 0.2, 0.7]
+
+# Model architecture parameters
+model:
+  # Latent dimensions
+  d_latent: 8
+  d_epsilon: 64
+  
+  # Encoder architecture
+  encoder_hidden: [64, 64, 64]
+  
+  # For split decoder methods (CI-regularized and split-no-CI)
+  embed_dim: 2
+  decoder_cont_hidden: [64, 64, 64, 64]
+  decoder_cat_hidden: [64, 64]
+  
+  # For single decoder method (Shen)
+  decoder_hidden: [64, 64, 64, 64]
+  
+  # Auditor networks (only for CI-regularized)
+  q_theta_hidden: [64, 64]
+  q_psi_hidden: [64, 64, 64, 64]
+
+# Training parameters
+training:
+  # Loss parameters
+  beta: 1.0
+  lambda_cont: 0.06
+  lambda_cat: 0.04
+  lambda_cind: 0.9  # Will be set to 0 for split_no_ci and shen_single
+  
+  # Training hyperparameters
+  m_diversity: 100
+  batch_size: 128
+  learning_rate: 0.001
+  auditor_lr: 0.001
+  n_epochs: 200
+  n_auditor_steps: 100  # Will be set to 1 for split_no_ci and shen_single
+  grad_clip: 5.0
+  
+  # Early stopping
+  patience: 20
+  min_delta: 0.0001
+  
+  # Logging
+  report_interval: 20
+  
+  # Generation
+  n_samples_for_generation: 1000
+  n_generate_per_sample: 1
+
+evaluation:
+  n_permutations: 1000  # Number of permutations for hypothesis testing

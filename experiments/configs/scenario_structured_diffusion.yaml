@@ -1,0 +1,54 @@
+# Structured Latent Simulation — Diffusion Model Baseline
+#
+# DGP: identical to scenario_structured.yaml
+#   d_z=15, d_cont=20, d_cat=10, K=3, n_num_only=5, n_cat_only=5, n_both=5
+#
+# Method: vanilla DDPM, flat input [X_cont || one_hot(X_cat)] (dim=50)
+#   T=500 diffusion timesteps
+#   Generation: unconditional reverse diffusion from noise
+#   Evaluated against test set
+#
+# 10 reps, fixed DGP parameters (seed=0, same as scenario_structured runs)
+
+n_reps: 10
+start_seed: 42
+
+results_dir: 'results/scenarios_structured_diffusion'
+
+data:
+  n_samples: 2000
+  d_z: 15
+  d_cont: 20
+  d_cat: 10
+  K_list: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  sigma_noise: 1.0
+  K_z: 3
+  cluster_separation: 3.0
+  cluster_variance: 1.0
+  mixing_proportions: [0.1, 0.2, 0.7]
+  n_num_only: 5
+  n_cat_only: 5
+  n_both: 5
+
+diffusion:
+  T: 1000                  # number of diffusion timesteps
+  beta_start: 0.0001       # linear noise schedule start
+  beta_end: 0.02           # linear noise schedule end
+  hidden_dims: [512, 512, 512, 512]  # denoising MLP hidden dims
+  t_embed_dim: 128         # sinusoidal time embedding dimension (must be even)
+  n_epochs: 200
+  batch_size: 128
+  learning_rate: 0.001
+  grad_clip: 5.0
+  patience: 20
+  min_delta: 0.0001
+  report_interval: 20
+
+evaluation:
+  n_permutations: 0
+
+device: 'auto'
+save_synthetic_data: true
+save_training_data: true
+save_test_data: true
+save_model: true
